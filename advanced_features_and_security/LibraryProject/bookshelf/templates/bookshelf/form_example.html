@@ -1,10 +1,5 @@
-{% extends 'base.html' %}
-
-{% block content %}
-  <h2>Submit Example Form</h2>
-  <form method="post">
+<form method="POST">
     {% csrf_token %}
-    {{ form.as_p }}
+    <!-- fields here -->
     <button type="submit">Submit</button>
-  </form>
-{% endblock %}
+</form>

@@ -1,30 +1,24 @@
 from rest_framework import serializers
-from django.utils import timezone
-from .models import Author, Book
+from .models import Book, Author
+from datetime import datetime
 
 class BookSerializer(serializers.ModelSerializer):
-    """
-    Serializer for the Book model.
-    Includes validation to ensure publication year is not in the future.
-    """
     class Meta:
         model = Book
-        fields = '__all__'
+        fields = ['title', 'publication_year', 'author']
 
-    def validate_publication_year(self, value):
-        current_year = timezone.now().year
+    def validate_publication(self, value):
+        current_year = datetime.now().year
         if value > current_year:
-            raise serializers.ValidationError("Publication year cannot be in the future.")
+           raise serializers.ValidationError("The publication year cannot be greater than the current year")
         return value
-
+    
 
 class AuthorSerializer(serializers.ModelSerializer):
-    """
-    Serializer for the Author model.
-    Includes nested serialization of books written by the author.
-    """
-    books = BookSerializer(many=True, read_only=True)  # uses related_name='books' from Book model
-
+    books = BookSerializer(many=True, read_only=True)
     class Meta:
         model = Author
-        fields = ['id', 'name', 'books']
+        fields = ['name', 'books']
+
+# The book and author models establish a one-to-many relationship.
+# The validation function checks if the publication year is not in the future.

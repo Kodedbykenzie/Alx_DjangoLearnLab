@@ -1,29 +1,17 @@
 from django.db import models
-from django.utils import timezone
 
 class Author(models.Model):
-    """
-    Author model stores basic information about book authors.
-    One author can have multiple books (One-to-Many relationship).
-    """
     name = models.CharField(max_length=255)
-
+       
     def __str__(self):
         return self.name
-
-
+# The Author model stores the name of the author. 
+  
 class Book(models.Model):
-    """
-    Book model represents a book written by an Author.
-    It includes a ForeignKey to Author to establish the relationship.
-    """
     title = models.CharField(max_length=255)
     publication_year = models.IntegerField()
-    author = models.ForeignKey(
-        Author,
-        related_name='books',
-        on_delete=models.CASCADE
-    )
-
+    author = models.ForeignKey(Author, related_name='books', on_delete=models.CASCADE)
+# The Book model stores the name and publication year of the book.
     def __str__(self):
-        return f"{self.title} ({self.publication_year})"
+        return self.title
+# Create your models here.
